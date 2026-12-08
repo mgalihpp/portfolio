@@ -8,6 +8,9 @@ export const en = {
   'nav.projects': 'Projects',
   'nav.blogs': 'Blogs',
   'nav.contact': 'Contact',
+  'nav.menu': 'Menu',
+  'nav.close': 'Close menu',
+  'nav.navigation': 'Navigation',
 
   'page.home.title': 'Home',
   'page.home.description': 'Introduction and Professional Career mgalihpp',
