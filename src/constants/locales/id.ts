@@ -10,6 +10,9 @@ export const id: Record<TranslationKey, string> = {
   'nav.projects': 'Proyek',
   'nav.blogs': 'Blog',
   'nav.contact': 'Kontak',
+  'nav.menu': 'Menu',
+  'nav.close': 'Tutup menu',
+  'nav.navigation': 'Navigasi',
 
   'page.home.title': 'Beranda',
   'page.home.description': 'Perkenalan dan perjalanan karier mgalihpp',

@@ -177,6 +177,7 @@ const config = {
       },
       backgroundImage: {
         'gradient-linear': 'linear-gradient(to right, #8e9eab, #eef2f3);',
+        'gradient-linear-dark': 'linear-gradient(to right, #1e293b, #64748b);',
       },
     },
   },

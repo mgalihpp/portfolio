@@ -215,7 +215,7 @@ table {
 
 @layer components {
   .gradient__text {
-    @apply bg-gradient-linear text-black dark:bg-clip-text dark:text-transparent;
+    @apply bg-gradient-linear-dark bg-clip-text text-transparent dark:bg-gradient-linear;
   }
 
   .primary {
