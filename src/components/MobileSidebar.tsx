@@ -184,7 +184,7 @@ function MobileSideBar() {
                               onPointerDown={() => setFocused(index)}
                               onFocus={() => setFocused(index)}
                               aria-current={current ? 'page' : undefined}
-                              className={`flex items-center gap-3 py-1.5 text-[2.75rem] font-medium leading-[1.1] tracking-tight transition-colors duration-300 ${
+                              className={`flex items-center gap-3 pb-2.5 pt-1.5 text-[2.75rem] font-medium leading-[1.1] tracking-tight transition-colors duration-300 ${
                                 dimmed
                                   ? 'text-neutral-300 dark:text-neutral-600'
                                   : 'text-neutral-900 dark:text-white'
@@ -193,7 +193,7 @@ function MobileSideBar() {
                               <span
                                 className={
                                   current
-                                    ? 'underline decoration-2 underline-offset-[6px]'
+                                    ? 'underline decoration-2 underline-offset-[0.25em] [text-decoration-skip-ink:none]'
                                     : undefined
                                 }
                               >
