@@ -11,6 +11,7 @@ export const en = {
   'nav.menu': 'Menu',
   'nav.close': 'Close menu',
   'nav.navigation': 'Navigation',
+  'nav.current': "You're here",
 
   'page.home.title': 'Home',
   'page.home.description': 'Introduction and Professional Career mgalihpp',

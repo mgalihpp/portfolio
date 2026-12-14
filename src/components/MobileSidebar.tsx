@@ -184,15 +184,25 @@ function MobileSideBar() {
                               onPointerDown={() => setFocused(index)}
                               onFocus={() => setFocused(index)}
                               aria-current={current ? 'page' : undefined}
-                              className={`flex items-start gap-2 py-0.5 text-[2.75rem] font-medium leading-[1.1] tracking-tight transition-colors duration-300 ${
+                              className={`flex items-center gap-3 py-1.5 text-[2.75rem] font-medium leading-[1.1] tracking-tight transition-colors duration-300 ${
                                 dimmed
                                   ? 'text-neutral-300 dark:text-neutral-600'
                                   : 'text-neutral-900 dark:text-white'
                               }`}
                             >
-                              {t(item.labelKey)}
+                              <span
+                                className={
+                                  current
+                                    ? 'underline decoration-2 underline-offset-[6px]'
+                                    : undefined
+                                }
+                              >
+                                {t(item.labelKey)}
+                              </span>
                               {current && (
-                                <span className="mt-2 size-1.5 rounded-full bg-neutral-900 dark:bg-white" />
+                                <span className="rounded-full border border-solid border-neutral-300 px-2 py-0.5 text-[11px] font-normal tracking-normal text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
+                                  {t('nav.current')}
+                                </span>
                               )}
                             </Link>
                           </motion.div>
