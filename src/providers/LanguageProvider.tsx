@@ -1,8 +1,11 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { en, type TranslationKey } from '@/constants/locales/en';
 import { id } from '@/constants/locales/id';
+import { LANGUAGE_COOKIE, parseLanguage, type Language } from '@/lib/language';
 
-export type Language = 'en' | 'id';
+export type { Language };
+
+const ONE_YEAR = 60 * 60 * 24 * 365;
 
 const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
   en,
@@ -11,7 +14,8 @@ const TRANSLATIONS: Record<Language, Record<TranslationKey, string>> = {
 
 type LanguageProviderProps = {
   children: React.ReactNode;
-  defaultLanguage?: Language;
+  /** Language the server rendered with; the client must start from it to hydrate. */
+  initialLanguage: Language;
   storageKey?: string;
 };
 
@@ -30,39 +34,37 @@ const initialState: LanguageProviderState = {
 const LanguageProviderContext =
   createContext<LanguageProviderState>(initialState);
 
-/** Falls back to English for anything that is not Indonesian. */
-function detectBrowserLanguage(): Language {
-  if (typeof navigator === 'undefined') return 'en';
-
-  const languages = navigator.languages ?? [navigator.language];
-
-  return languages.some((lang) => lang?.toLowerCase().startsWith('id'))
-    ? 'id'
-    : 'en';
+function persistLanguage(language: Language, storageKey: string) {
+  localStorage.setItem(storageKey, language);
+  document.cookie = `${LANGUAGE_COOKIE}=${language}; path=/; max-age=${ONE_YEAR}; samesite=lax`;
 }
 
 export function LanguageProvider({
   children,
-  defaultLanguage,
+  initialLanguage,
   storageKey = 'vite-ui-language',
   ...props
 }: LanguageProviderProps) {
-  const [language, setLanguage] = useState<Language>(() => {
-    const stored = typeof window === 'undefined' ? null : localStorage.getItem(storageKey) as Language | null;
+  const [language, setLanguage] = useState<Language>(initialLanguage);
 
-    if (stored === 'en' || stored === 'id') return stored;
-
-    return defaultLanguage ?? detectBrowserLanguage();
-  });
+  // Visitors who picked a language before it lived in a cookie only have it in
+  // localStorage; carry it over once so later reloads render it on the server.
+  useEffect(() => {
+    if (document.cookie.includes(`${LANGUAGE_COOKIE}=`)) return;
+    const stored = parseLanguage(localStorage.getItem(storageKey));
+    if (!stored) return;
+    persistLanguage(stored, storageKey);
+    setLanguage(stored);
+  }, [storageKey]);
 
   useEffect(() => {
-    if (typeof document !== 'undefined') document.documentElement.lang = language;
+    document.documentElement.lang = language;
   }, [language]);
 
   const value = {
     language,
     setLanguage: (language: Language) => {
-      if (typeof window !== 'undefined') localStorage.setItem(storageKey, language);
+      persistLanguage(language, storageKey);
       setLanguage(language);
     },
     t: (key: TranslationKey, params?: Record<string, string | number>) => {

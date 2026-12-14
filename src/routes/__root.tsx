@@ -13,6 +13,7 @@ import indexCss from '../index.css?url';
 import blogCss from '../styles/blogDetails.css?url';
 import { NotFound } from '@/components/NotFound';
 import { EntranceEnabler } from '@/hooks/useEntrance';
+import { fetchLanguage } from '@/server/language';
 
 // Icons always sit beside visible text, so hide them from assistive tech.
 const ICON_CONTEXT = { attr: { 'aria-hidden': true } };
@@ -43,6 +44,9 @@ const TanStackDevtoolsShell = import.meta.env.DEV
   : () => null;
 
 export const Route = createRootRoute({
+  // Resolved once during SSR; the language only changes client-side after that.
+  loader: () => fetchLanguage(),
+  staleTime: Infinity,
   head: () => ({
     meta: [
       { charSet: 'utf-8' },
@@ -67,8 +71,9 @@ export const Route = createRootRoute({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+  const language = Route.useLoaderData();
   return (
-    <html lang="en" className="dark">
+    <html lang={language} className="dark">
       <head>
         <HeadContent />
         <noscript>
@@ -88,7 +93,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body>
         <PostHogAppProvider>
           <ThemeProvider defaultTheme="dark">
-            <LanguageProvider>
+            <LanguageProvider initialLanguage={language}>
               <IconContext.Provider value={ICON_CONTEXT}>
                 <PostHogPageView />
                 <div className="md:flex lg:m-auto lg:max-w-5xl lg:justify-center">
