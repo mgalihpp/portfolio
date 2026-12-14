@@ -212,8 +212,9 @@ function MobileSideBar() {
                             href={s.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white"
+                            className="inline-flex items-center gap-2 text-neutral-600 transition-colors hover:text-neutral-900 dark:text-neutral-300 dark:hover:text-white [&_svg]:size-3.5"
                           >
+                            {s.icon}
                             {s.label} ↗
                           </a>
                         </li>
