@@ -13,7 +13,6 @@ export const id: Record<TranslationKey, string> = {
   'nav.menu': 'Menu',
   'nav.close': 'Tutup menu',
   'nav.navigation': 'Navigasi',
-  'nav.current': "Di sini",
 
   'page.home.title': 'Beranda',
   'page.home.description': 'Perkenalan dan perjalanan karier mgalihpp',

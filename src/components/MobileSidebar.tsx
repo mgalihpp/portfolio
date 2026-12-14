@@ -199,11 +199,6 @@ function MobileSideBar() {
                               >
                                 {t(item.labelKey)}
                               </span>
-                              {current && (
-                                <span className="rounded-full border border-solid border-neutral-300 px-2 py-0.5 text-[11px] font-normal tracking-normal text-neutral-500 dark:border-neutral-700 dark:text-neutral-400">
-                                  {t('nav.current')}
-                                </span>
-                              )}
                             </Link>
                           </motion.div>
                         </li>
