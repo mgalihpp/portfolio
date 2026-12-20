@@ -1,6 +1,6 @@
 import type { Language } from '@/providers/LanguageProvider';
 
-export const CV_FILE = 'https://eujut19kua.ufs.sh/f/DovWuZwOIqaWDU62WOwOIqaWfdlJGN1mFP6Vy4uER0esBMAc';
+export const CV_FILE = 'https://eujut19kua.ufs.sh/f/DovWuZwOIqaW12Hgd0hRQ1bVo93CE2HtqD5PzUxeBufgAdXv';
 
 type Localized = Record<Language, string>;
 
@@ -36,8 +36,8 @@ export const CAREER_ITEMS: CareerItem[] = [
     },
     company: 'Medina Studio',
     period: {
-      en: 'March 2025 - June 2025',
-      id: 'Maret 2025 - Juni 2025',
+      en: 'March 2025 - June 2026',
+      id: 'Maret 2025 - Juni 2026',
     },
     location: 'Tangerang, Indonesia',
     description: {
